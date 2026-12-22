@@ -1,0 +1,41 @@
+# QBO: QB Only Rating
+
+QBO is an open NFL quarterback rating that gives quarterbacks no credit for yards after the catch, doesn't charge them for drops, and adjusts for the defense. It covers 2015-2025. Every QBO is a percentile among the 371 quarterback seasons with at least 200 dropbacks (100 = best).
+
+This is an independent project. It isn't affiliated with ESPN or its Total QBR.
+
+- **[Read the article](ARTICLE.md)**: the idea, the rankings, one surprise, and the limits
+- **[All rankings, 2015-2025](RANKINGS.md)**
+- **[The formula](FORMULA.md)**
+
+![Who falls and who rises under QBO compared with passer rating](charts/passer_rating_gap.png)
+
+## Run it
+
+Needs Python 3.9 or newer. The data download is about 240 MB.
+
+```bash
+pip install -r requirements.txt
+python load_data.py      # download the nflverse data into data/
+python qb_rating.py      # season ratings
+python game_ratings.py   # single-game ratings
+python validate.py       # tests against passer rating and ESPN QBR
+python make_article.py   # RANKINGS.md and the charts
+```
+
+## Results files
+
+| File | What's in it |
+|---|---|
+| `out/season_ratings.csv` | Every qualifying season. `Rating` is the QBO percentile. |
+| `out/qb_game_ratings.csv` | 5,855 single games with at least 15 dropbacks. `percentile` compares each game with all the others. |
+| `out/fit_summary.txt` | The fitted weights |
+| `out/validation.csv`, `out/validation_diffs.csv` | Test results |
+| `out/passer_rating_gap.csv` | Average percentile by QBO and by passer rating, QBs with 5+ seasons |
+
+## Credit and license
+
+- Drop data: **FTN Data** via [nflverse](https://github.com/nflverse), CC BY-SA 4.0. It is used in the ratings from 2022 on.
+- Play-by-play, rosters and ESPN QBR: [nflverse](https://github.com/nflverse).
+
+Everything in this repository is shared under [CC BY-SA 4.0](LICENSE). If you use it, credit this project and FTN Data, and share your version under the same license.

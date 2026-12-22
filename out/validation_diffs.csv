@@ -1,0 +1,10 @@
+test,comparison,diff,lo90,hi90
+Same-season stability,QBO minus Passer rating,0.096,-0.035,0.208
+Same-season stability,QBO minus ESPN QBR,0.026,-0.059,0.108
+Same-season stability,QBO minus Raw EPA/play (reference),0.017,-0.084,0.114
+Next-season EPA/play,QBO minus Passer rating,0.033,-0.084,0.156
+Next-season EPA/play,QBO minus ESPN QBR,-0.049,-0.14,0.044
+Next-season EPA/play,QBO minus Raw EPA/play (reference),-0.046,-0.131,0.043
+Next-season team win %,QBO minus Passer rating,0.118,-0.01,0.23
+Next-season team win %,QBO minus ESPN QBR,0.029,-0.064,0.121
+Next-season team win %,QBO minus Raw EPA/play (reference),-0.008,-0.104,0.078
