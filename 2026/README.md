@@ -1,10 +1,8 @@
 # 2026 QBO rankings
 
-**Through Week 15. Updated December 22, 2026.** This page updates itself after each week, once nflverse has posted every game.
+**Through Week 15. Updated December 23, 2026.** This page updates itself after each week, once nflverse has posted every game.
 
 Jump to: [Season to date](#season-to-date) · [Week 15](#week-15) · [Earlier weeks](#earlier-weeks) · [2015-2025 rankings](../RANKINGS.md)
-
-**Not final yet:** FTN hasn't charted NE at KC (Week 15). Until it does, dropped passes there still count against the QB, and interceptions are charged by their result.
 
 ## Season to date
 
@@ -19,14 +17,14 @@ Jump to: [Season to date](#season-to-date) · [Week 15](#week-15) · [Earlier we
 | 5 | J.Allen | BUF | 92.7 | 460 | 14 | 94.6 (13) |
 | 6 | T.Lawrence | JAX | 83.0 | 393 | 13 | 95.4 (12) |
 | 7 | J.Love | GB | 81.4 | 453 | 14 | 98.9 (8) |
-| 8 | C.Williams | CHI | 76.0 | 386 | 11 | 99.6 (6) |
-| 9 | C.Stroud | HOU | 76.0 | 529 | 14 | 95.5 (11) |
+| 8 | C.Stroud | HOU | 76.0 | 529 | 14 | 95.5 (11) |
+| 9 | C.Williams | CHI | 76.0 | 386 | 11 | 99.6 (6) |
 | 10 | B.Young | CAR | 73.9 | 455 | 14 | 101.9 (4) |
 | 11 | J.McCarthy | NYG | 71.2 | 249 | 8 | 83.6 (23) |
 | 12 | K.Cousins | LV | 70.1 | 467 | 15 | 92.2 (16) |
 | 13 | J.Goff | DET | 69.3 | 432 | 14 | 106.2 (3) |
 | 14 | C.Ward | TEN | 58.0 | 414 | 14 | 92.2 (15) |
-| 15 | S.Darnold | SEA | 55.5 | 312 | 10 | 93.3 (14) |
+| 15 | S.Darnold | SEA | 56.1 | 312 | 10 | 93.3 (14) |
 | 16 | G.Smith | NYJ | 40.7 | 414 | 13 | 101.8 (5) |
 | 17 | J.Daniels | WAS | 33.7 | 386 | 11 | 92.2 (17) |
 | 18 | M.Willis | MIA | 31.5 | 228 | 9 | 78.1 (28) |
@@ -37,7 +35,7 @@ Jump to: [Season to date](#season-to-date) · [Week 15](#week-15) · [Earlier we
 | 23 | B.Mayfield | TB | 26.4 | 338 | 11 | 81.6 (25) |
 | 24 | J.Herbert | LAC | 26.1 | 378 | 13 | 79.6 (27) |
 | 25 | J.Brissett | ARI | 25.1 | 467 | 13 | 82.1 (24) |
-| 26 | P.Mahomes | KC | 20.8 | 464 | 14 | 97.0 (10) |
+| 26 | P.Mahomes | KC | 21.0 | 464 | 14 | 97.0 (10) |
 | 27 | B.Nix | DEN | 20.2 | 453 | 14 | 85.6 (22) |
 | 28 | A.Rodgers | PIT | 5.7 | 354 | 10 | 86.6 (20) |
 | 29 | D.Jones | IND | 1.6 | 343 | 11 | 65.4 (29) |
@@ -56,7 +54,7 @@ Ranked QBs have at least 200 dropbacks. Dropbacks count only plays with a win pr
 | K.Murray | MIN | 51.8 | 183 | 5 | 86.6 |
 | J.Milton | PHI | 51.8 | 166 | 6 | 82.2 |
 | M.Rudolph | PIT | 50.7 | 112 | 4 | 82.3 |
-| T.DeVito | NE | 43.9 | 143 | 5 | 86.1 |
+| T.DeVito | NE | 43.4 | 143 | 5 | 86.1 |
 | J.Winston | NYG | 42.9 | 171 | 5 | 76.2 |
 | T.Huntley | BAL | 38.0 | 120 | 3 | 95.5 |
 | F.Mendoza | LV | 33.2 | 157 | 5 | 89.6 |
@@ -80,8 +78,8 @@ For single games, **QBO** is a percentile among all rated QB games from 2015 to 
 | 7 | J.Herbert | LAC | SF | 84.2 | 51 |
 | 8 | S.Darnold | SEA | PHI | 80.6 | 31 |
 | 9 | J.Milton | PHI | SEA | 74.6 | 30 |
-| 10 | T.DeVito | NE | KC | 72.6 | 40 |
-| 11 | M.Willis | MIA | GB | 72.6 | 24 |
+| 10 | M.Willis | MIA | GB | 72.6 | 24 |
+| 11 | T.DeVito | NE | KC | 71.5 | 40 |
 | 12 | A.Dalton | ATL | WAS | 67.2 | 40 |
 | 13 | J.Love | GB | MIA | 64.3 | 35 |
 | 14 | C.Ward | TEN | IND | 55.9 | 43 |
@@ -98,8 +96,8 @@ For single games, **QBO** is a percentile among all rated QB games from 2015 to 
 | 25 | C.Stroud | HOU | JAX | 22.2 | 49 |
 | 26 | J.Burrow | CIN | CAR | 21.5 | 38 |
 | 27 | A.Richardson | IND | TEN | 13.4 | 34 |
-| 28 | S.Sanders | CLE | NYG | 12.1 | 32 |
-| 29 | P.Mahomes | KC | NE | 9.6 | 32 |
+| 28 | P.Mahomes | KC | NE | 13.2 | 32 |
+| 29 | S.Sanders | CLE | NYG | 12.1 | 32 |
 | 30 | B.Mayfield | TB | NO | 6.4 | 39 |
 | 31 | K.Slovis | ARI | NYJ | 1.8 | 19 |
 | 32 | Q.Ewers | JAX | HOU | 1.4 | 25 |
@@ -126,7 +124,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 11 | J.McCarthy | NYG | SEA | 82.0 | 37 |
 | 12 | J.Brissett | BAL | TB | 81.5 | 29 |
 | 13 | J.Love | GB | BUF | 68.6 | 35 |
-| 14 | J.Burrow | CIN | KC | 63.6 | 36 |
+| 14 | J.Burrow | CIN | KC | 63.7 | 36 |
 | 15 | S.Sanders | CLE | ATL | 61.7 | 36 |
 | 16 | C.Williams | CHI | MIA | 57.1 | 28 |
 | 17 | A.Dalton | ATL | CLE | 54.2 | 42 |
@@ -140,7 +138,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 25 | M.Rudolph | PIT | JAX | 27.9 | 33 |
 | 26 | C.Stroud | HOU | WAS | 24.7 | 53 |
 | 27 | C.Ward | TEN | DET | 23.1 | 47 |
-| 28 | K.Cousins | MIN | NE | 9.7 | 40 |
+| 28 | K.Cousins | MIN | NE | 9.6 | 40 |
 | 29 | M.Stafford | LA | SF | 7.1 | 38 |
 | 30 | J.Milton | PHI | IND | 5.6 | 23 |
 
@@ -162,11 +160,11 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 9 | K.Cousins | MIN | CAR | 66.8 | 44 |
 | 10 | J.McCarthy | NYG | SF | 61.9 | 36 |
 | 11 | T.Lawrence | JAX | CHI | 55.9 | 42 |
-| 12 | J.Allen | BUF | NE | 52.7 | 36 |
+| 12 | J.Allen | BUF | NE | 52.5 | 36 |
 | 13 | C.Stroud | HOU | PIT | 52.3 | 41 |
 | 14 | P.Mahomes | KC | LA | 46.4 | 45 |
-| 15 | J.Herbert | LAC | TB | 43.9 | 33 |
-| 16 | M.Stafford | LA | KC | 43.8 | 27 |
+| 15 | M.Stafford | LA | KC | 44.0 | 27 |
+| 16 | J.Herbert | LAC | TB | 43.9 | 33 |
 | 17 | K.McCord | MIA | DEN | 37.8 | 29 |
 | 18 | J.Milton | PHI | ARI | 37.6 | 29 |
 | 19 | S.Rattler | NO | GB | 36.1 | 30 |
@@ -178,7 +176,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 25 | C.Williams | CHI | JAX | 16.7 | 35 |
 | 26 | A.Dalton | ATL | DET | 12.7 | 41 |
 | 27 | K.Slovis | ARI | PHI | 11.6 | 29 |
-| 28 | D.Prescott | DAL | SEA | 9.5 | 30 |
+| 28 | D.Prescott | DAL | SEA | 9.6 | 30 |
 
 </details>
 
@@ -209,14 +207,14 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 20 | B.Mayfield | TB | CAR | 30.8 | 55 |
 | 21 | J.Brissett | BAL | HOU | 29.3 | 27 |
 | 22 | S.Darnold | SEA | SF | 29.0 | 37 |
-| 23 | J.Allen | BUF | KC | 28.3 | 26 |
+| 23 | J.Allen | BUF | KC | 28.4 | 26 |
 | 24 | J.Daniels | WAS | ARI | 26.4 | 35 |
 | 25 | J.McCarthy | NYG | IND | 23.2 | 26 |
 | 26 | T.Shough | NO | CIN | 13.9 | 44 |
 | 27 | K.Cousins | MIN | ATL | 11.9 | 30 |
 | 28 | J.Love | GB | LA | 8.8 | 31 |
 | 29 | K.McCord | MIA | NYJ | 7.7 | 47 |
-| 30 | D.Uiagalelei | LAC | NE | 2.3 | 38 |
+| 30 | D.Uiagalelei | LAC | NE | 2.2 | 38 |
 | 31 | B.Nix | DEN | PIT | 2.0 | 44 |
 | 32 | J.Johnson | ARI | WAS | 0.4 | 16 |
 
@@ -230,7 +228,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 1 | B.Purdy | SF | MIN | 99.6 | 27 |
 | 2 | J.Goff | DET | TB | 89.4 | 30 |
 | 3 | D.Prescott | DAL | TEN | 88.2 | 37 |
-| 4 | J.Johnson | ARI | KC | 81.2 | 35 |
+| 4 | J.Johnson | ARI | KC | 81.3 | 35 |
 | 5 | J.Herbert | LAC | NYJ | 78.9 | 32 |
 | 6 | C.Stroud | HOU | IND | 73.1 | 31 |
 | 7 | J.McCarthy | NYG | JAX | 69.6 | 42 |
@@ -278,7 +276,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 15 | F.Mendoza | LV | SEA | 42.3 | 39 |
 | 16 | J.McCarthy | NYG | WAS | 41.7 | 40 |
 | 17 | J.Love | GB | MIN | 27.8 | 35 |
-| 18 | J.Goff | DET | NE | 22.5 | 33 |
+| 18 | J.Goff | DET | NE | 22.3 | 33 |
 | 19 | C.Klubnik | NYJ | BUF | 21.4 | 26 |
 | 20 | J.Brissett | BAL | LAC | 19.7 | 50 |
 | 21 | K.McCord | MIA | IND | 13.5 | 37 |
@@ -325,7 +323,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 25 | P.Mahomes | KC | NYJ | 15.8 | 35 |
 | 26 | J.Milton | PHI | NYG | 13.3 | 46 |
 | 27 | J.Herbert | LAC | HOU | 9.6 | 33 |
-| 28 | G.Smith | NYJ | KC | 8.7 | 38 |
+| 28 | G.Smith | NYJ | KC | 8.8 | 38 |
 | 29 | D.Jones | IND | DAL | 5.8 | 38 |
 | 30 | C.Wentz | MIN | BUF | 0.7 | 25 |
 
@@ -344,9 +342,9 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 6 | J.Burrow | CIN | TEN | 86.8 | 54 |
 | 7 | G.Minshew II | ARI | DAL | 84.2 | 21 |
 | 8 | C.Ward | TEN | CIN | 83.1 | 47 |
-| 9 | B.Nix | DEN | KC | 77.3 | 35 |
+| 9 | B.Nix | DEN | KC | 77.4 | 35 |
 | 10 | J.Goff | DET | MIN | 62.4 | 29 |
-| 11 | M.Willis | MIA | NE | 62.2 | 38 |
+| 11 | M.Willis | MIA | NE | 62.0 | 38 |
 | 12 | K.Murray | MIN | DET | 59.3 | 34 |
 | 13 | C.Williams | CHI | SEA | 57.6 | 36 |
 | 14 | D.Prescott | DAL | ARI | 55.1 | 37 |
@@ -375,12 +373,12 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 1 | J.Burrow | CIN | BAL | 97.7 | 32 |
 | 2 | D.Prescott | DAL | PHI | 95.8 | 28 |
 | 3 | M.Willis | MIA | NYJ | 87.2 | 28 |
-| 4 | C.Williams | CHI | NE | 82.1 | 39 |
+| 4 | C.Williams | CHI | NE | 82.0 | 39 |
 | 5 | M.Penix | ATL | SF | 80.4 | 34 |
 | 6 | G.Smith | NYJ | MIA | 72.5 | 34 |
 | 7 | B.Purdy | SF | ATL | 70.1 | 41 |
 | 8 | D.Maye | NE | CHI | 65.3 | 35 |
-| 9 | S.Darnold | SEA | KC | 65.0 | 30 |
+| 9 | S.Darnold | SEA | KC | 65.2 | 30 |
 | 10 | C.Ward | TEN | CLE | 64.0 | 33 |
 | 11 | J.McCarthy | NYG | HOU | 60.9 | 30 |
 | 12 | C.Stroud | HOU | NYG | 59.0 | 30 |
@@ -415,7 +413,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 6 | T.Shough | NO | NYG | 75.0 | 32 |
 | 7 | T.Lawrence | JAX | HOU | 74.5 | 43 |
 | 8 | K.Cousins | LV | BUF | 60.9 | 41 |
-| 9 | G.Smith | NYJ | NE | 53.2 | 33 |
+| 9 | G.Smith | NYJ | NE | 53.0 | 33 |
 | 10 | S.Darnold | SEA | DEN | 51.0 | 57 |
 | 11 | B.Young | CAR | PHI | 50.4 | 43 |
 | 12 | J.Daniels | WAS | SF | 48.7 | 45 |
@@ -425,7 +423,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 16 | C.Williams | CHI | ATL | 40.0 | 41 |
 | 17 | T.McKee | PHI | CAR | 40.0 | 48 |
 | 18 | J.Daniels | TB | PIT | 34.9 | 52 |
-| 19 | J.Herbert | LAC | KC | 33.2 | 44 |
+| 19 | J.Herbert | LAC | KC | 33.4 | 44 |
 | 20 | P.Mahomes | KC | LAC | 32.7 | 32 |
 | 21 | J.Brissett | ARI | LA | 28.4 | 35 |
 | 22 | A.Rodgers | PIT | TB | 25.0 | 52 |
@@ -455,8 +453,8 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 9 | K.Murray | MIN | NO | 79.8 | 38 |
 | 10 | J.Daniels | WAS | NYG | 79.1 | 38 |
 | 11 | J.Goff | DET | ARI | 65.8 | 33 |
-| 12 | J.Winston | NYG | WAS | 62.5 | 60 |
-| 13 | K.Cousins | LV | NE | 60.9 | 31 |
+| 12 | J.Winston | NYG | WAS | 62.6 | 60 |
+| 13 | K.Cousins | LV | NE | 60.7 | 31 |
 | 14 | C.Stroud | HOU | TEN | 59.6 | 36 |
 | 15 | D.Jones | IND | PIT | 57.1 | 45 |
 | 16 | M.Penix | ATL | BAL | 49.8 | 37 |
@@ -485,7 +483,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 1 | D.Maye | NE | BUF | 97.5 | 43 |
 | 2 | B.Young | CAR | DET | 91.4 | 45 |
 | 3 | J.Burrow | CIN | JAX | 88.4 | 58 |
-| 4 | J.Allen | BUF | NE | 85.0 | 36 |
+| 4 | J.Allen | BUF | NE | 84.9 | 36 |
 | 5 | C.Stroud | HOU | DAL | 84.3 | 33 |
 | 6 | L.Jackson | BAL | TEN | 83.0 | 23 |
 | 7 | J.Love | GB | TB | 81.6 | 30 |
@@ -524,7 +522,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | --- | --- | --- | --- | --- | --- |
 | 1 | J.Burrow | CIN | PIT | 98.8 | 40 |
 | 2 | K.Cousins | LV | NO | 93.6 | 39 |
-| 3 | T.Lawrence | JAX | NE | 91.8 | 31 |
+| 3 | T.Lawrence | JAX | NE | 91.7 | 31 |
 | 4 | L.Jackson | BAL | DAL | 88.9 | 22 |
 | 5 | S.Darnold | SEA | WAS | 87.1 | 46 |
 | 6 | A.Rodgers | PIT | CIN | 85.6 | 36 |
@@ -540,7 +538,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 16 | J.Allen | BUF | LAC | 53.7 | 31 |
 | 17 | D.Watson | CLE | CAR | 47.8 | 38 |
 | 18 | C.Keenum | CHI | PHI | 47.6 | 35 |
-| 19 | M.Willis | MIA | KC | 43.0 | 42 |
+| 19 | M.Willis | MIA | KC | 43.1 | 42 |
 | 20 | K.Murray | MIN | TB | 43.0 | 34 |
 | 21 | T.Shough | NO | LV | 37.3 | 45 |
 | 22 | J.Hurts | PHI | CHI | 37.2 | 30 |
@@ -592,7 +590,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 28 | J.Love | GB | NYJ | 24.8 | 32 |
 | 29 | C.Wentz | MIN | CHI | 18.4 | 24 |
 | 30 | J.Winston | NYG | LA | 11.5 | 29 |
-| 31 | A.Rodgers | PIT | NE | 8.6 | 44 |
+| 31 | A.Rodgers | PIT | NE | 8.5 | 44 |
 | 32 | M.Mariota | WAS | DAL | 2.3 | 17 |
 | 33 | C.Rush | ATL | CAR | 1.9 | 20 |
 
@@ -618,7 +616,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 13 | D.Maye | NE | SEA | 66.5 | 42 |
 | 14 | G.Smith | NYJ | TEN | 53.6 | 26 |
 | 15 | K.Cousins | LV | MIA | 53.4 | 31 |
-| 16 | D.Lock | SEA | NE | 52.5 | 24 |
+| 16 | D.Lock | SEA | NE | 52.1 | 24 |
 | 17 | C.Stroud | HOU | BUF | 51.6 | 42 |
 | 18 | A.Rodgers | PIT | ATL | 51.5 | 42 |
 | 19 | J.Daniels | WAS | PHI | 49.3 | 39 |
@@ -626,7 +624,7 @@ These can shift slightly with each update, because the opponent adjustment and l
 | 21 | J.Burrow | CIN | TB | 47.8 | 37 |
 | 22 | J.Goff | DET | NO | 43.8 | 41 |
 | 23 | C.Ward | TEN | NYJ | 36.0 | 39 |
-| 24 | B.Nix | DEN | KC | 27.2 | 33 |
+| 24 | B.Nix | DEN | KC | 27.3 | 33 |
 | 25 | M.Willis | MIA | LV | 24.5 | 37 |
 | 26 | J.Herbert | LAC | ARI | 23.2 | 35 |
 | 27 | P.Mahomes | KC | DEN | 22.8 | 33 |
