@@ -1,5 +1,5 @@
 """
-Per-game QBO (QB Only Rating), implemented as the "Per-game version" of FORMULA.md (Dec 20, 2026 revision).
+Per-game QBO (QB Only Rating), implemented as the "Per-game version" of FORMULA.md (Dec 22, 2026 revision).
 
 Reuses qb_rating.py for the play set, play values, opponent adjustment (season-level D and L),
 TD logic (season-level D_T and L_T) and the season-fitted w and a. Nothing is refit on games.

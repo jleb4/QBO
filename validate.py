@@ -2,9 +2,12 @@
 Tests of the final formula against passer rating and ESPN QBR.
 
 1. Stability: weeks 1-9 vs weeks 10+ of the same season, 2018-2025, at least 100 dropbacks in each half.
-   Everything (opponent adjustment, TDs, league averages) is rebuilt inside each half.
+   Everything (opponent adjustment, TDs, league averages) is rebuilt inside each half, except the
+   interception-luck values, which use full-season pick rates.
 2. Prediction: season t rating vs the same QB's season t+1 EPA/play and his team's t+1 win %, t = 2020-2024.
-   w, m and the z-score pool use only seasons up to t, so nothing from t+1 leaks in.
+   w, m and the z-score pool use only seasons up to t, so nothing from t+1 leaks in,
+   with one exception: the two pick-value regressions behind the interception-luck rule use all
+   2015-2025 seasons.
    (The 0.8 / 0.2 weights are fixed. They were chosen with all seasons in view.)
 
 All metrics are compared on the same QBs. Intervals are bootstraps that resample whole QBs, because

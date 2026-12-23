@@ -1,6 +1,6 @@
 # QBO: QB Only Rating
 
-QBO is an open NFL quarterback rating that gives quarterbacks no credit for yards after the catch, doesn't charge them for drops, and adjusts for the defense. It covers 2015-2025. Every QBO is a percentile among the 371 quarterback seasons with at least 200 dropbacks (100 = best).
+QBO is an open NFL quarterback rating that gives quarterbacks no credit for yards after the catch, doesn't charge them for drops, judges uncaught passes by how risky the throw was instead of whether it was picked, and adjusts for the defense. It covers 2015-2025. The drop and interception rules start in 2022, when the data they need begins. Every QBO is a percentile among the 371 quarterback seasons with at least 200 dropbacks (100 = best).
 
 This is an independent project. It isn't affiliated with ESPN or its Total QBR.
 
@@ -35,7 +35,7 @@ python make_article.py   # RANKINGS.md and the charts
 
 ## Credit and license
 
-- Drop data: **FTN Data** via [nflverse](https://github.com/nflverse), CC BY-SA 4.0. It is used in the ratings from 2022 on.
+- Drop and interception-worthy throw data: **FTN Data** via [nflverse](https://github.com/nflverse), CC BY-SA 4.0. Both are used in the ratings from 2022 on.
 - Play-by-play, rosters and ESPN QBR: [nflverse](https://github.com/nflverse).
 
 Everything in this repository is shared under [CC BY-SA 4.0](LICENSE). If you use it, credit this project and FTN Data, and share your version under the same license.

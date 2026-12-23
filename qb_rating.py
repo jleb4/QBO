@@ -1,9 +1,10 @@
 """
-QBO (QB Only Rating), implemented exactly as written in FORMULA.md (Dec 20, 2026 revision).
+QBO (QB Only Rating), implemented exactly as written in FORMULA.md (Dec 22, 2026 revision).
 
 Data (nflverse, in ./data):
   play_by_play_{2015..2025}.parquet, roster_{2015..2025}.parquet,
-  ftn_charting_{2022..2025}.parquet (drops), qbr_season_level.parquet (ESPN QBR, for comparison)
+  ftn_charting_{2022..2025}.parquet (drops and interception-worthy throws),
+  qbr_season_level.parquet (ESPN QBR, for comparison)
 
 Outputs:
   out/season_ratings.csv   every qualifying QB season with V, CPOE, R, TD/g, C, Rating
@@ -28,7 +29,7 @@ PBP_COLS = ["season", "season_type", "game_id", "play_id", "week", "posteam", "d
             "qb_dropback", "qb_kneel", "qb_spike", "qb_scramble", "rush", "pass_attempt",
             "complete_pass", "sack", "interception", "pass_touchdown", "rush_touchdown",
             "two_point_attempt", "passing_yards", "air_yards", "yardline_100",
-            "epa", "air_epa", "yac_epa", "cp", "cpoe",
+            "epa", "air_epa", "yac_epa", "cp", "cpoe", "ep", "down", "ydstogo",
             "passer_player_id", "rusher_player_id", "id", "name"]
 
 
@@ -39,7 +40,8 @@ def load():
     pbp = pbp[pbp.season_type == "REG"].copy()
 
     ftn = pd.concat([pd.read_parquet(f"{DATA}/ftn_charting_{s}.parquet",
-                                     columns=["nflverse_game_id", "nflverse_play_id", "is_drop"])
+                                     columns=["nflverse_game_id", "nflverse_play_id", "is_drop",
+                                              "is_interception_worthy"])
                      for s in range(DROP_FROM, 2026)], ignore_index=True)
     ftn = ftn.rename(columns={"nflverse_game_id": "game_id", "nflverse_play_id": "play_id"})
     ftn["play_id"] = ftn.play_id.astype(float)
@@ -51,6 +53,39 @@ def load():
                      for s in SEASONS], ignore_index=True)
     qb_roster = set(zip(ros.loc[ros.position == "QB", "season"], ros.loc[ros.position == "QB", "gsis_id"]))
     return pbp, qb_roster
+
+
+def luck_design(d):
+    y, a, g = d.yardline_100 / 50, d.air_yards.fillna(8).clip(-5, 50) / 20, d.ydstogo.clip(upper=25) / 10
+    late = (d.down == 4).astype(float)
+    return np.column_stack([np.ones(len(d)), d.ep, y, y**2, y**3, a, a**2, a * y, g, g**2, g * y,
+                            d.down == 2, d.down == 3, late, late * d.ep, late * y, late * y**2]).astype(float)
+
+
+def uncaught(df):
+    """Passes the luck rule applies to: not caught by the offense, not a drop, not a two-point try."""
+    return ((df.pass_attempt == 1) & (df.sack != 1) & (df.complete_pass != 1) & ~df["drop"]
+            & (df.two_point_attempt != 1) & df.down.notna() & df.ep.notna())
+
+
+def fit_luck(df):
+    """Expected EPA of a pick and of an incompletion in a given situation, fit on 2015-2025 only."""
+    u = df[uncaught(df) & df.season.isin(SEASONS)]
+    fit = lambda d: np.linalg.lstsq(luck_design(d), d.epa, rcond=None)[0]
+    return fit(u[u.interception == 1]), fit(u[u.interception != 1])
+
+
+def interception_luck(df, coefs=None):
+    """Charge uncaught passes (2022 on) for how risky the throw was, not for whether it was picked."""
+    b_int, b_inc = coefs if coefs is not None else fit_luck(df)
+    u = df[uncaught(df) & (df.season >= DROP_FROM) & df.is_interception_worthy.notna()]
+    p = u.interception.groupby([u.season, u.is_interception_worthy.astype(bool)]).transform("mean")
+    X = luck_design(u)
+    predict = lambda b: np.einsum("ij,j->i", X, b)     # X @ b, without NumPy's false matmul warnings on Macs
+    v_inc = np.where(u.interception == 1, predict(b_inc), u.epa)
+    value = df.value.copy()
+    value.loc[u.index] = p * predict(b_int) + (1 - p) * v_inc
+    return value
 
 
 # ---------------------------------------------------------------- section 1-2: plays and values
@@ -69,6 +104,7 @@ def play_set(pbp, qb_roster):
     df["value"] = np.where(df["drop"], df.air_epa,
                            np.where(comp, df.epa - df.yac_epa.fillna(0), df.epa))
     df["value"] = df.value.fillna(df.epa)       # air_epa missing on a drop -> fall back to EPA
+    df["value"] = interception_luck(df)
     df["cpoe_star"] = np.where(df["drop"] & df.cp.notna(), 100 * (1 - df.cp), df.cpoe)
 
     # QB TDs on the play (two-point tries excluded)
