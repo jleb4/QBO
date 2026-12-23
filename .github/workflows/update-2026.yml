@@ -1,0 +1,39 @@
+name: Update 2026 rankings
+
+# Checks nflverse every hour. The page changes only when a week is complete, or when late charting or a stat
+# correction changes a published number.
+on:
+  schedule:
+    - cron: "23 * * 1,12 *"      # December and January, through Week 18 and the last corrections
+  workflow_dispatch:             # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-2026
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pandas==2.3.3 numpy==2.0.2 pyarrow==21.0.0
+      - run: python rankings_2026.py
+      - name: Publish if anything changed
+        run: |
+          git add 2026
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          week=$(python -c "import json; print(max(json.load(open('2026/source.json'))['weeks']))")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update 2026 rankings through week $week"
+          git pull --rebase
+          git push

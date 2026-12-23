@@ -9,7 +9,9 @@ Data (nflverse, in ./data):
 Outputs:
   out/season_ratings.csv   every qualifying QB season with V, CPOE, R, TD/g, C, Rating
   out/fit_summary.txt      fitted w and a
+  out/fitted_values.json   every fitted number at full precision, used by rankings_2026.py
 """
+import json
 import os
 import numpy as np
 import pandas as pd
@@ -34,15 +36,16 @@ PBP_COLS = ["season", "season_type", "game_id", "play_id", "week", "posteam", "d
 
 
 # ---------------------------------------------------------------- loading
-def load():
+def load(seasons=SEASONS):
+    """Regular-season plays (with FTN drops) and the QB roster set. Defaults to the 2015-2025 pool."""
     pbp = pd.concat([pd.read_parquet(f"{DATA}/play_by_play_{s}.parquet", columns=PBP_COLS)
-                     for s in SEASONS], ignore_index=True)
+                     for s in seasons], ignore_index=True)
     pbp = pbp[pbp.season_type == "REG"].copy()
 
     ftn = pd.concat([pd.read_parquet(f"{DATA}/ftn_charting_{s}.parquet",
                                      columns=["nflverse_game_id", "nflverse_play_id", "is_drop",
                                               "is_interception_worthy"])
-                     for s in range(DROP_FROM, 2026)], ignore_index=True)
+                     for s in seasons if s >= DROP_FROM], ignore_index=True)
     ftn = ftn.rename(columns={"nflverse_game_id": "game_id", "nflverse_play_id": "play_id"})
     ftn["play_id"] = ftn.play_id.astype(float)
     ftn = ftn.drop_duplicates(["game_id", "play_id"])
@@ -50,7 +53,7 @@ def load():
     pbp = pbp.merge(ftn, on=["game_id", "play_id"], how="left")
 
     ros = pd.concat([pd.read_parquet(f"{DATA}/roster_{s}.parquet", columns=["season", "position", "gsis_id"])
-                     for s in SEASONS], ignore_index=True)
+                     for s in seasons], ignore_index=True)
     qb_roster = set(zip(ros.loc[ros.position == "QB", "season"], ros.loc[ros.position == "QB", "gsis_id"]))
     return pbp, qb_roster
 
@@ -70,6 +73,8 @@ def uncaught(df):
 
 def fit_luck(df):
     """Expected EPA of a pick and of an incompletion in a given situation, fit on 2015-2025 only."""
+    if not set(SEASONS) <= set(df.season):
+        raise ValueError("fit_luck needs every 2015-2025 season. To score another season, pass coefs from the pool.")
     u = df[uncaught(df) & df.season.isin(SEASONS)]
     fit = lambda d: np.linalg.lstsq(luck_design(d), d.epa, rcond=None)[0]
     return fit(u[u.interception == 1]), fit(u[u.interception != 1])
@@ -89,7 +94,8 @@ def interception_luck(df, coefs=None):
 
 
 # ---------------------------------------------------------------- section 1-2: plays and values
-def play_set(pbp, qb_roster):
+def play_set(pbp, qb_roster, luck=None):
+    """luck: fit_luck() coefficients from the 2015-2025 pool, needed when pbp is not the whole pool."""
     df = pbp[pbp.wp.between(WP_LO, WP_HI) & (pbp.qb_kneel != 1) & (pbp.qb_spike != 1)
              & pbp.epa.notna()].copy()
     dropback = df.qb_dropback == 1
@@ -104,7 +110,7 @@ def play_set(pbp, qb_roster):
     df["value"] = np.where(df["drop"], df.air_epa,
                            np.where(comp, df.epa - df.yac_epa.fillna(0), df.epa))
     df["value"] = df.value.fillna(df.epa)       # air_epa missing on a drop -> fall back to EPA
-    df["value"] = interception_luck(df)
+    df["value"] = interception_luck(df, luck)
     df["cpoe_star"] = np.where(df["drop"] & df.cp.notna(), 100 * (1 - df.cp), df.cpoe)
 
     # QB TDs on the play (two-point tries excluded)
@@ -228,11 +234,8 @@ def passer_rating(pbp):
 
 
 # ---------------------------------------------------------------- build
-def build(return_parts=False):
-    """Season ratings. With return_parts=True also returns (pbp, plays) for reuse by game_ratings.py."""
-    pbp, qb_roster = load()
-    plays = opponent_adjust(play_set(pbp, qb_roster))
-
+def season_table(plays):
+    """One row per QB season with the unadjusted V and CPOE (no dropback minimum applied)."""
     t = plays.groupby(["season", "qb_id"]).agg(
         qb=("name", lambda x: x.mode().iat[0] if len(x.dropna()) else None),
         team=("posteam", lambda x: x.mode().iat[0]),
@@ -244,6 +247,15 @@ def build(return_parts=False):
         n_cpoe=("cpoe_star", "count"),
         drops_credited=("drop", "sum")).reset_index()
     t["V"] = t.adj_mean - t.L
+    return t
+
+
+def build(return_parts=False):
+    """Season ratings. With return_parts=True also returns (pbp, plays) for reuse by game_ratings.py."""
+    pbp, qb_roster = load()
+    plays = opponent_adjust(play_set(pbp, qb_roster))
+
+    t = season_table(plays)
     t = t[t.dropbacks >= MIN_DROPBACKS].reset_index(drop=True)
 
     # w: next-season V on V and CPOE, 2018-2025 pairs
@@ -320,7 +332,13 @@ def build(return_parts=False):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    t, s = build()
+    t, s, _, plays = build(return_parts=True)
+    luck_int, luck_inc = fit_luck(plays)
+    with open(f"{OUT}/fitted_values.json", "w") as f:
+        json.dump({"w": float(s["w"]), "a": float(s["a_used"]),
+                   "m": {name: float(v[0]) for name, v in s["k"].items()},
+                   "luck_int": luck_int.tolist(), "luck_inc": luck_inc.tolist()}, f, indent=1)
+        f.write("\n")
     t.to_csv(f"{OUT}/season_ratings.csv", index=False)
     with open(f"{OUT}/fit_summary.txt", "w") as f:
         for name, (k, r, rel, n) in s["k"].items():
