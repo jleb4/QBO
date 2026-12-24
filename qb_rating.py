@@ -1,5 +1,5 @@
 """
-QBO (QB Only Rating), implemented exactly as written in FORMULA.md (Dec 22, 2026 revision).
+QBO (QB Only Rating), implemented exactly as written in FORMULA.md (Dec 24, 2026 revision).
 
 Data (nflverse, in ./data):
   play_by_play_{2015..2025}.parquet, roster_{2015..2025}.parquet,
@@ -123,6 +123,7 @@ def play_set(pbp, qb_roster, luck=None):
 
 # ---------------------------------------------------------------- section 3-4: V and CPOE
 def opponent_adjust(df):
+    """Adds adj (opponent-adjusted value) and L, and centers cpoe_star on the season's league average."""
     out = []
     for s, g in df.groupby("season"):
         L = g.value.mean()
@@ -133,6 +134,7 @@ def opponent_adjust(df):
         g = g.merge(d_q[["defteam", "qb_id", "D"]], on=["defteam", "qb_id"], how="left")
         g["adj"] = g.value - (g.D - L)
         g["L"] = L
+        g["cpoe_star"] = g.cpoe_star - g.cpoe_star.mean()     # 0 = league average, as V is after subtracting L
         out.append(g)
     return pd.concat(out, ignore_index=True)
 
@@ -235,7 +237,7 @@ def passer_rating(pbp):
 
 # ---------------------------------------------------------------- build
 def season_table(plays):
-    """One row per QB season with the unadjusted V and CPOE (no dropback minimum applied)."""
+    """One row per QB season with the unadjusted V and CPOE, both centered on the season (no dropback minimum applied)."""
     t = plays.groupby(["season", "qb_id"]).agg(
         qb=("name", lambda x: x.mode().iat[0] if len(x.dropna()) else None),
         team=("posteam", lambda x: x.mode().iat[0]),
@@ -280,10 +282,9 @@ def build(return_parts=False):
     kV = shrink_k(qp.assign(Vc=qp.adj - qp.L), keys, "Vc")
     kC = shrink_k(qp, keys, "cpoe_star")
     kT = shrink_k(qg, keys, "T_c")
-    league_cpoe = plays.groupby("season").cpoe_star.mean()
     t["V_raw"], t["cpoe_raw"], t["td_g_raw"] = t.V, t.cpoe, t.td_g
     t["V"] = shrink(t.V_raw, t.plays, kV[0], 0.0)
-    t["cpoe"] = shrink(t.cpoe_raw, t.n_cpoe, kC[0], t.season.map(league_cpoe))
+    t["cpoe"] = shrink(t.cpoe_raw, t.n_cpoe, kC[0], 0.0)
     t["td_g"] = shrink(t.td_g_raw, t.games, kT[0], 0.0)
     t["R"] = t.V + w * t.cpoe
 

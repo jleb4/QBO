@@ -1,12 +1,12 @@
 """
-Per-game QBO (QB Only Rating), implemented as the "Per-game version" of FORMULA.md (Dec 22, 2026 revision).
+Per-game QBO (QB Only Rating), implemented as the "Per-game version" of FORMULA.md (Dec 24, 2026 revision).
 
 Reuses qb_rating.py for the play set, play values, opponent adjustment (season-level D and L),
 TD logic (season-level D_T and L_T) and the season-fitted w and a. Nothing is refit on games.
 
 - Same plays, play value (k = 0), w and a as the season rating.
 - No small-sample adjustment: games use raw V, CPOE and TDs.
-- CPOE term is 0 if the game has no CPOE.
+- CPOE is centered on the season's league average. The CPOE term is 0 (league average) if the game has none.
 - A game is included if the QB has >= 15 dropbacks in it (db_{g,q}: every REG dropback, no wp filter)
   and at least 1 play in the play set (games with none have no V).
 - z-scores and the percentile (100 = best, ties count half) are over all included QB games 2015-2025.

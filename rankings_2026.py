@@ -153,9 +153,9 @@ def score_season(pbp, plays, fx):
     t = t.merge(q.td_per_game(pbp, plays)[0], on=["season", "qb_id"], how="left")
     t = t.merge(q.passer_rating(pbp), on=["season", "qb_id"], how="left")
     t[["td_g", "games"]] = t[["td_g", "games"]].fillna(0)       # no counted games: n = 0, so league average
-    m, league_cpoe = fx["m"], plays.groupby("season").cpoe_star.mean()
+    m = fx["m"]
     t["V"] = q.shrink(t.V, t.plays, m["V (plays)"], 0.0)
-    t["cpoe"] = q.shrink(t.cpoe, t.n_cpoe, m["CPOE (attempts)"], t.season.map(league_cpoe))
+    t["cpoe"] = q.shrink(t.cpoe, t.n_cpoe, m["CPOE (attempts)"], 0.0)
     t["td_g"] = q.shrink(t.td_g, t.games, m["TD/g (games)"], 0.0)
     t["R"] = t.V + fx["w"] * t.cpoe
     t = score(t, "td_g", fx["season"], "td_g", fx["a"])

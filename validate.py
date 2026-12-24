@@ -54,20 +54,19 @@ def fit(t, plays, td_games, last):
     m = {"V": q.shrink_k(qp.assign(Vc=qp.adj - qp.L), KEYS, "Vc")[0],
          "cpoe": q.shrink_k(qp, KEYS, "cpoe_star")[0], "td": q.shrink_k(qg, KEYS, "T_c")[0]}
     par = {"w": b[2] / b[1], "m": m}
-    R, T = adjusted(t, plays, par)
+    R, T = adjusted(t, par)
     par["pool"] = (R.mean(), R.std(), T.mean(), T.std())
     return par
 
 
-def adjusted(t, plays, par):
+def adjusted(t, par):
     m = par["m"]
-    lg = t.season.map(plays.groupby("season").cpoe_star.mean())
-    R = q.shrink(t.V, t.plays, m["V"], 0) + par["w"] * q.shrink(t.cpoe, t.n_cpoe, m["cpoe"], lg)
+    R = q.shrink(t.V, t.plays, m["V"], 0) + par["w"] * q.shrink(t.cpoe, t.n_cpoe, m["cpoe"], 0)
     return R, q.shrink(t.td_g, t.games, m["td"], 0)
 
 
-def score(t, plays, par):
-    R, T = adjusted(t, plays, par)
+def score(t, par):
+    R, T = adjusted(t, par)
     muR, sdR, muT, sdT = par["pool"]
     return q.A_DEFAULT * (R - muR) / sdR + (1 - q.A_DEFAULT) * (T - muT) / sdT
 
@@ -103,7 +102,7 @@ def stability(pbp, base, par):
         pb, bs = pbp[(pbp.week <= SPLIT_WEEK) == first], base[(base.week <= SPLIT_WEEK) == first]
         pl = q.opponent_adjust(bs)
         t, _ = raw_table(pb, pl, HALF_MIN_DB)
-        t["rating"] = score(t, pl, par)
+        t["rating"] = score(t, par)
         halves.append(t.merge(qbr_half(first), on=KEYS)[KEYS + list(METRICS)])
     d = halves[0].merge(halves[1], on=KEYS, suffixes=("_1", "_2")).dropna()
     return d[d.season.isin(STABILITY_SEASONS)].reset_index(drop=True)
@@ -114,7 +113,7 @@ def prediction(pbp, plays, t, td_games):
     for s in TEST_SEASONS:
         par = fit(t, plays, td_games, s)
         cur = t[t.season == s].copy()
-        cur["rating"] = score(cur, plays, par)
+        cur["rating"] = score(cur, par)
         rows.append(cur)
     cur = pd.concat(rows).merge(qbr_season(), on=KEYS)
     nxt = t[KEYS + ["team", "epa_pp"]].merge(win_pct(pbp), on=["season", "team"])
@@ -138,7 +137,7 @@ def main():
 
     # sanity: this file must rebuild the published ratings exactly
     pub = pd.read_csv(f"{q.OUT}/season_ratings.csv")[KEYS + ["C"]]
-    chk = t.assign(c=score(t, plays, full)).merge(pub, on=KEYS)
+    chk = t.assign(c=score(t, full)).merge(pub, on=KEYS)
     assert len(chk) == len(pub) and np.allclose(chk.c, chk.C), "validate.py does not match qb_rating.py"
 
     stab, pred = stability(pbp, base, full), prediction(pbp, plays, t, td_games)

@@ -1,13 +1,13 @@
 test,metric,r,se,n,qbs
-Same-season stability,QBO,0.488,0.065,206,69
+Same-season stability,QBO,0.48,0.065,206,69
 Same-season stability,Passer rating,0.388,0.057,206,69
 Same-season stability,ESPN QBR,0.457,0.063,206,69
 Same-season stability,Raw EPA/play (reference),0.467,0.067,206,69
-Next-season EPA/play,QBO,0.41,0.078,125,45
+Next-season EPA/play,QBO,0.411,0.08,125,45
 Next-season EPA/play,Passer rating,0.353,0.069,125,45
 Next-season EPA/play,ESPN QBR,0.434,0.07,125,45
 Next-season EPA/play,Raw EPA/play (reference),0.432,0.063,125,45
-Next-season team win %,QBO,0.399,0.072,125,45
+Next-season team win %,QBO,0.398,0.076,125,45
 Next-season team win %,Passer rating,0.277,0.068,125,45
 Next-season team win %,ESPN QBR,0.366,0.068,125,45
 Next-season team win %,Raw EPA/play (reference),0.403,0.062,125,45
